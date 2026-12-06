@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starward Drift — Chart the Hollow Reach</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="title">STARWARD DRIFT</div>
+      <div id="subtitle">Chart the Hollow Reach · survey ship <em>Lantern</em></div>
+    </div>
+    <div id="resources" aria-label="Ship resources">
+      <div class="res"><span class="res-label">FUEL</span><span class="res-value" id="res-fuel">100</span><div class="bar"><i id="bar-fuel"></i></div></div>
+      <div class="res"><span class="res-label">HULL</span><span class="res-value" id="res-hull">100</span><div class="bar"><i id="bar-hull"></i></div></div>
+      <div class="res"><span class="res-label">DATA</span><span class="res-value" id="res-data">0</span><div class="bar"><i id="bar-data"></i></div></div>
+      <div class="res"><span class="res-label">ORE</span><span class="res-value" id="res-ore">0/40</span><div class="bar"><i id="bar-ore"></i></div></div>
+      <div class="res"><span class="res-label">SCRIP</span><span class="res-value" id="res-scrip">140</span><div class="bar"><i id="bar-scrip"></i></div></div>
+      <div class="res"><span class="res-label">SOL</span><span class="res-value" id="res-sol">1</span><div class="bar"><i id="bar-sol"></i></div></div>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="stage-wrap">
+      <canvas id="stage" width="880" height="560"></canvas>
+      <div id="banner" class="hidden"></div>
+      <div id="hint">WASD thrust · mouse click plots a course · <b>E</b> scan · <b>F</b> harvest · <b>Enter</b> land / dock · <b>M</b> star chart · <b>Space</b> brake · <b>Shift</b> boost</div>
+    </section>
+
+    <aside id="sidebar">
+      <section class="panel" id="objective-panel">
+        <h2>EXPEDITION ORDERS</h2>
+        <ul id="objectives"></ul>
+      </section>
+
+      <section class="panel" id="target-panel">
+        <h2 id="target-name">HAVEN RING</h2>
+        <p id="target-desc">Home dock of the Hollow Reach survey.</p>
+        <div id="target-meta"></div>
+        <div id="actions">
+          <button id="btn-scan" type="button">Scan [E]</button>
+          <button id="btn-land" type="button">Land [Enter]</button>
+          <button id="btn-harvest" type="button">Harvest [F]</button>
+          <button id="btn-chart" type="button">Star chart [M]</button>
+        </div>
+      </section>
+
+      <section class="panel" id="log-panel">
+        <h2>DISCOVERY LOG</h2>
+        <ol id="log"></ol>
+      </section>
+    </aside>
+  </main>
+</div>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
